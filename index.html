@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafetyIQ — Workflow Roadmap</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f8f7f4;--surface:#fff;--border:#e0dfd8;--border-light:#eeede6;
+  --text:#1a1a18;--muted:#73726c;--faint:#b4b2a9;
+  --blue-bg:#E6F1FB;--blue-bd:#185FA5;--blue-t:#0C447C;--blue-s:#185FA5;
+  --teal-bg:#E1F5EE;--teal-bd:#0F6E56;--teal-t:#085041;--teal-s:#0F6E56;
+  --amber-bg:#FAEEDA;--amber-bd:#854F0B;--amber-t:#633806;--amber-s:#854F0B;
+  --coral-bg:#FAECE7;--coral-bd:#993C1D;--coral-t:#712B13;--coral-s:#993C1D;
+  --purple-bg:#EEEDFE;--purple-bd:#534AB7;--purple-t:#3C3489;--purple-s:#534AB7;
+  --gray-bg:#F1EFE8;--gray-bd:#B4B2A9;--gray-t:#444441;--gray-s:#73726c;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+
+/* TOOLBAR */
+#toolbar{background:var(--surface);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:100}
+.logo{font-size:13px;font-weight:600;white-space:nowrap}
+.sep{width:1px;height:22px;background:var(--border);flex-shrink:0}
+.tbtn{font-size:12px;font-weight:500;padding:6px 12px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;white-space:nowrap;transition:background .12s}
+.tbtn:hover{background:var(--bg)}
+.tbtn.primary{background:var(--text);color:#fff;border-color:var(--text)}
+.tbtn.primary:hover{background:#333}
+#cname{font-size:12px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);width:190px}
+#cname:focus{outline:none;border-color:#888}
+
+/* LAYOUT */
+#app{padding:24px 20px 60px;max-width:1100px;margin:0 auto}
+
+/* TABS */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);flex-wrap:wrap;align-items:flex-end}
+.tab{padding:8px 15px;font-size:12px;font-weight:500;color:var(--muted);border:1px solid transparent;border-bottom:none;background:none;cursor:pointer;border-radius:6px 6px 0 0;white-space:nowrap;position:relative;top:1px;transition:color .12s,background .12s}
+.tab:hover{color:var(--text);background:var(--bg)}
+.tab.active{color:var(--text);background:var(--surface);border-color:var(--border)}
+
+/* PANELS */
+.panel{display:none;background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px;padding:0 0 20px}
+.panel.active{display:block}
+.mod-header{display:flex;align-items:center;gap:10px;padding:14px 20px 12px;border-bottom:1px solid var(--border-light)}
+.mod-title{font-size:14px;font-weight:600;color:var(--text);border:none;background:transparent;flex:1;font-family:inherit}
+.mod-title:focus{outline:none;border-bottom:1px solid var(--border)}
+
+/* SWIMLANES */
+.lane{display:flex;align-items:stretch;border-bottom:1px solid var(--border-light);min-height:64px}
+.lane:last-child{border-bottom:none}
+.lane-lbl{width:158px;min-width:158px;display:flex;align-items:center;border-right:1px solid var(--border-light);padding:10px 12px}
+.lbl-text{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;line-height:1.4;border:none;background:transparent;width:100%;resize:none;overflow:hidden;min-height:32px;font-family:inherit}
+.lbl-text:focus{outline:none;color:var(--text)}
+.lane-body{flex:1;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px}
+
+/* STEPS */
+.step{display:inline-flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:7px;border:1px solid var(--gray-bd);background:var(--gray-bg);min-width:110px;max-width:170px;position:relative}
+.step-t{font-size:11px;font-weight:600;line-height:1.3;border:none;background:transparent;width:100%;font-family:inherit;color:var(--gray-t)}
+.step-s{font-size:10px;font-weight:400;line-height:1.3;border:none;background:transparent;width:100%;font-family:inherit;color:var(--gray-s)}
+.step-t:focus,.step-s:focus{outline:none}
+.step.blue{background:var(--blue-bg);border-color:var(--blue-bd)}.step.blue .step-t{color:var(--blue-t)}.step.blue .step-s{color:var(--blue-s)}
+.step.teal{background:var(--teal-bg);border-color:var(--teal-bd)}.step.teal .step-t{color:var(--teal-t)}.step.teal .step-s{color:var(--teal-s)}
+.step.amber{background:var(--amber-bg);border-color:var(--amber-bd)}.step.amber .step-t{color:var(--amber-t)}.step.amber .step-s{color:var(--amber-s)}
+.step.coral{background:var(--coral-bg);border-color:var(--coral-bd)}.step.coral .step-t{color:var(--coral-t)}.step.coral .step-s{color:var(--coral-s)}
+.step.purple{background:var(--purple-bg);border-color:var(--purple-bd)}.step.purple .step-t{color:var(--purple-t)}.step.purple .step-s{color:var(--purple-s)}
+.arr{font-size:13px;color:var(--faint);flex-shrink:0}
+.or{font-size:10px;padding:2px 6px;border-radius:20px;background:var(--bg);color:var(--muted);border:1px solid var(--border);flex-shrink:0}
+
+/* LEGEND */
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:12px 20px 0;border-top:1px solid var(--border-light);margin-top:8px}
+.leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.ldot{width:10px;height:10px;border-radius:3px;flex-shrink:0;border:1px solid}
+.ldot.blue{background:var(--blue-bg);border-color:var(--blue-bd)}.ldot.teal{background:var(--teal-bg);border-color:var(--teal-bd)}.ldot.amber{background:var(--amber-bg);border-color:var(--amber-bd)}.ldot.coral{background:var(--coral-bg);border-color:var(--coral-bd)}.ldot.purple{background:var(--purple-bg);border-color:var(--purple-bd)}.ldot.gray{background:var(--gray-bg);border-color:var(--gray-bd)}
+
+/* EDIT MODE */
+.edit-ctrl{display:none;gap:3px;flex-direction:column;margin-right:4px}
+.ec{font-size:9px;padding:2px 4px;border:none;background:none;color:var(--faint);cursor:pointer;border-radius:3px;line-height:1}
+.ec:hover{background:var(--bg);color:var(--text)}
+.step-acts{display:none;position:absolute;top:-10px;right:-4px;gap:3px;z-index:10}
+.sa{font-size:9px;width:17px;height:17px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;padding:0}
+.sa:hover{background:var(--bg);color:var(--text)}
+.sa.del{color:#a32d2d;border-color:#f09595}.sa.del:hover{background:#FCEBEB}
+.sw{position:relative}
+.cpop{display:none;position:absolute;top:22px;right:-4px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px;gap:4px;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.12);flex-wrap:wrap;width:100px}
+.cpop.open{display:flex}
+.csw{width:18px;height:18px;border-radius:3px;border:1px solid rgba(0,0,0,.15);cursor:pointer;transition:transform .1s}
+.csw:hover{transform:scale(1.2)}
+.add-s{font-size:11px;padding:5px 10px;border-radius:6px;border:1px dashed var(--border);background:transparent;color:var(--faint);cursor:pointer;white-space:nowrap;display:none}
+.add-s:hover{color:var(--text);border-color:#888;border-style:solid}
+.add-l{display:none;width:calc(100% - 40px);margin:10px 20px 0;padding:8px;font-size:12px;border:1px dashed var(--border);border-radius:6px;background:transparent;color:var(--faint);cursor:pointer;text-align:center}
+.add-l:hover{color:var(--text);border-color:#888;border-style:solid}
+
+body.em .edit-ctrl{display:flex}
+body.em .step-acts{display:flex}
+body.em .add-s{display:inline-flex;align-items:center}
+body.em .add-l{display:block}
+body.em .step{cursor:default}
+body.em .step:hover{box-shadow:0 0 0 2px rgba(0,0,0,.1)}
+
+/* PRINT */
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body{background:#fff}
+  #toolbar{display:none!important}
+  #app{padding:0;max-width:100%}
+  .tabs{display:none!important}
+  .panel{display:block!important;border:none;border-radius:0;margin-bottom:32px;page-break-inside:avoid}
+  .mod-header{padding:10px 0 8px;border-bottom:2px solid #333}
+  .edit-ctrl,.step-acts,.add-s,.add-l,.cpop{display:none!important}
+  .lane-lbl{width:130px;min-width:130px}
+  .step{min-width:90px;max-width:140px}
+  #ph{display:block!important}
+}
+#ph{display:none;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--text)}
+#ph h1{font-size:18px;font-weight:700;margin-bottom:4px}
+#ph p{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div id="toolbar">
+  <span class="logo">SafetyIQ — Workflow Roadmap</span>
+  <div class="sep"></div>
+  <input type="text" id="cname" placeholder="Customer name…" oninput="updateCustomer()"/>
+  <div class="sep"></div>
+  <button class="tbtn" id="etog" onclick="toggleEdit()">&#9998; Edit mode</button>
+  <button class="tbtn primary" onclick="window.print()">&#128438; Print / PDF</button>
+  <button class="tbtn" onclick="exportHTML()">&#8595; Save as file</button>
+</div>
+
+<div id="ph"><h1 id="ph-title">SafetyIQ — Workflow Roadmap</h1><p id="ph-sub">Implementation project plan</p></div>
+
+<div id="app">
+<div class="tabs">
+  <button class="tab active" onclick="swTab(0,this)">Incident management</button>
+  <button class="tab" onclick="swTab(1,this)">Observations</button>
+  <button class="tab" onclick="swTab(2,this)">Audits &amp; inspections</button>
+  <button class="tab" onclick="swTab(3,this)">Equipment inspections</button>
+</div>
+
+<!-- ═══════ PANEL 0: INCIDENT MANAGEMENT ═══════ -->
+<div class="panel active" id="p0">
+<div class="mod-header"><input class="mod-title" value="Incident management"/></div>
+<div id="L0">
+
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L0',this,-1)">↑</button><button class="ec" onclick="mvLane('L0',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Submission channel</textarea></div><div class="lane-body">
+<div class="sw"><div class="step blue"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Desktop (web app)"/><input class="step-s" value="Browser-based form"/></div></div>
+<span class="or">or</span>
+<div class="sw"><div class="step blue"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Mobile app"/><input class="step-s" value="iOS / Android"/></div></div>
+<span class="or">or</span>
+<div class="sw"><div class="step blue"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="QR code / kiosk"/><input class="step-s" value="Anonymous submission"/></div></div>
+<button class="add-s" onclick="addStep(this)">+ Add step</button>
+</div></div>
+
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L0',this,-1)">↑</button><button class="ec" onclick="mvLane('L0',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Incident captured</textarea></div><div class="lane-body">
+<div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Incident type selected"/><input class="step-s" value="Near miss, injury, hazard…"/></div></div>
+<span class="arr">→</span>
+<div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Location &amp; date/time"/><input class="step-s" value="Site, area, shift"/></div></div>
+<span class="arr">→</span>
+<div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Description entered"/><input class="step-s" value="Photos, attachments"/></div></div>
+<span class="arr">→</span>
+<div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Submitted"/><input class="step-s" value="Record created in system"/></div></div>
+<button class="add-s" onclick="addStep(this)">+ Add step</button>
+</div></div>
+
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L0',this,-1)">↑</button><button class="ec" onclick="mvLane('L0',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Notifications triggered</textarea></div><div class="lane-body">
+<div class="sw"><div class="step amber"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Reporter confirmation"/><input class="step-s" value="Email / in-app receipt"/></div></div>
+<span class="arr">→</span>
+<div class="sw"><div class="step amber"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Supervisor alert"/><input class="step-s" value="Immediate notification"/></div></div>
+<span class="arr">→</span>
+<div class="sw"><div class="step amber"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="HSE manager alert"/><input class="step-s" value="Based on severity / type"/></div></div>
+<span class="arr">→</span>
+<div class="sw"><div class="step amber"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Escalation (if SIF)"/><input class="step-s" value="Senior leadership notified"/></div></div>
+<button class="add-s" onclick="addStep(this)">+ Add step</button>
+</div></div>
+
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L0',this,-1)">↑</button><button class="ec" onclick="mvLane('L0',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Initial review</textarea></div><div class="lane-body">
+<div class="sw"><div class="step coral"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Supervisor acknowledges"/><input class="step-s" value="Accept &amp; assign in system"/></div></div>
+<span class="arr">→</span>
+<div class="sw"><div class="step coral"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Severity classified"/><input class="step-s" value="Minor / recordable / SIF"/></div></div>
+<span class="arr">→</span>
+<div class="sw"><div class="step coral"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Investigation assigned"/><input class="step-s" value="Owner + due date set"/></div></div>
+<button class="add-s" onclick="addStep(this)">+ Add step</button>
+</div></div>
+
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L0',this,-1)">↑</button><button class="ec" onclick="mvLane('L0',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Investigation</textarea></div><div class="lane-body">
+<div class="sw"><div class="step purple"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Root cause analysis"/><input class="step-s" value="5-Why, fishbone, etc."/></div></div>
+<span class="arr">→</span>
+<div class="sw"><div class="step purple"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Contributing factors"/><input class="step-s" value="People, process, environment"/></div></div>
+<span class="arr">→</span>
+<div class="sw"><div class="step purple"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Evidence documented"/><input class="step-s" value="Photos, witness statements"/></div></div>
+<button class="add-s" onclick="addStep(this)">+ Add step</button>
+</div></div>
+
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L0',this,-1)">↑</button><button class="ec" onclick="mvLane('L0',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Corrective actions</textarea></div><div class="lane-body">
+<div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="CAPA created"/><input class="step-s" value="Assigned owner + due date"/></div></div>
+<span class="arr">→</span>
+<div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Notifications sent"/><input class="step-s" value="Action owner alerted"/></div></div>
+<span class="arr">→</span>
+<div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Reminders / escalations"/><input class="step-s" value="Overdue actions flagged"/></div></div>
+<span class="arr">→</span>
+<div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Actions verified complete"/><input class="step-s" value="Evidence uploaded"/></div></div>
+<button class="add-s" onclick="addStep(this)">+ Add step</button>
+</div></div>
+
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L0',this,-1)">↑</button><button class="ec" onclick="mvLane('L0',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Close-out &amp; reporting</textarea></div><div class="lane-body">
+<div class="sw"><div class="step gray"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Incident closed"/><input class="step-s" value="Final sign-off"/></div></div>
+<span class="arr">→</span>
+<div class="sw"><div class="step gray"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Dashboard updated"/><input class="step-s" value="Metrics, trends, TRIR"/></div></div>
+<span class="arr">→</span>
+<div class="sw"><div class="step gray"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Scheduled report sent"/><input class="step-s" value="PDF / email digest"/></div></div>
+<button class="add-s" onclick="addStep(this)">+ Add step</button>
+</div></div>
+
+</div>
+<button class="add-l" onclick="addLane('L0')">+ Add lane</button>
+<div class="legend"><div class="leg"><div class="ldot blue"></div>Submission</div><div class="leg"><div class="ldot teal"></div>Capture / action</div><div class="leg"><div class="ldot amber"></div>Notifications</div><div class="leg"><div class="ldot coral"></div>Review / triage</div><div class="leg"><div class="ldot purple"></div>Investigation</div><div class="leg"><div class="ldot gray"></div>Close-out</div></div>
+</div>
+
+<!-- ═══════ PANEL 1: OBSERVATIONS ═══════ -->
+<div class="panel" id="p1">
+<div class="mod-header"><input class="mod-title" value="Observations"/></div>
+<div id="L1">
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L1',this,-1)">↑</button><button class="ec" onclick="mvLane('L1',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Observation submitted</textarea></div><div class="lane-body"><div class="sw"><div class="step blue"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Mobile app"/><input class="step-s" value="In-field capture"/></div></div><span class="or">or</span><div class="sw"><div class="step blue"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Desktop"/><input class="step-s" value="Back-office entry"/></div></div><button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L1',this,-1)">↑</button><button class="ec" onclick="mvLane('L1',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Observation type</textarea></div><div class="lane-body"><div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Positive observation"/><input class="step-s" value="Safe behaviour noted"/></div></div><span class="or">or</span><div class="sw"><div class="step coral"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="At-risk observation"/><input class="step-s" value="Unsafe act / condition"/></div></div><button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L1',this,-1)">↑</button><button class="ec" onclick="mvLane('L1',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Details captured</textarea></div><div class="lane-body"><div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Category / type"/><input class="step-s" value="PPE, housekeeping, etc."/></div></div><span class="arr">→</span><div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Location &amp; worker"/><input class="step-s" value="Site, area, person"/></div></div><span class="arr">→</span><div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Description + photo"/><input class="step-s" value="What was seen"/></div></div><button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L1',this,-1)">↑</button><button class="ec" onclick="mvLane('L1',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Notifications</textarea></div><div class="lane-body"><div class="sw"><div class="step amber"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Supervisor notified"/><input class="step-s" value="If at-risk observation"/></div></div><span class="arr">→</span><div class="sw"><div class="step amber"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Worker feedback sent"/><input class="step-s" value="Acknowledgement / coaching"/></div></div><button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L1',this,-1)">↑</button><button class="ec" onclick="mvLane('L1',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Action (if required)</textarea></div><div class="lane-body"><div class="sw"><div class="step purple"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Corrective action raised"/><input class="step-s" value="Linked to observation"/></div></div><span class="arr">→</span><div class="sw"><div class="step purple"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Owner assigned"/><input class="step-s" value="Due date set"/></div></div><span class="arr">→</span><div class="sw"><div class="step purple"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Action closed out"/><input class="step-s" value="Evidence uploaded"/></div></div><button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L1',this,-1)">↑</button><button class="ec" onclick="mvLane('L1',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Reporting</textarea></div><div class="lane-body"><div class="sw"><div class="step gray"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Dashboard trends"/><input class="step-s" value="Positive vs at-risk ratio"/></div></div><span class="arr">→</span><div class="sw"><div class="step gray"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Location heatmap"/><input class="step-s" value="Risk concentration"/></div></div><span class="arr">→</span><div class="sw"><div class="step gray"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Scheduled digest"/><input class="step-s" value="Weekly / monthly summary"/></div></div><button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>
+</div>
+<button class="add-l" onclick="addLane('L1')">+ Add lane</button>
+<div class="legend"><div class="leg"><div class="ldot blue"></div>Submission</div><div class="leg"><div class="ldot teal"></div>Safe / capture</div><div class="leg"><div class="ldot coral"></div>At-risk</div><div class="leg"><div class="ldot amber"></div>Notifications</div><div class="leg"><div class="ldot purple"></div>Action</div><div class="leg"><div class="ldot gray"></div>Reporting</div></div>
+</div>
+
+<!-- ═══════ PANEL 2: AUDITS ═══════ -->
+<div class="panel" id="p2">
+<div class="mod-header"><input class="mod-title" value="Audits &amp; inspections"/></div>
+<div id="L2">
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L2',this,-1)">↑</button><button class="ec" onclick="mvLane('L2',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Audit setup</textarea></div><div class="lane-body"><div class="sw"><div class="step blue"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Template selected"/><input class="step-s" value="Custom or library"/></div></div><span class="arr">→</span><div class="sw"><div class="step blue"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Audit scheduled"/><input class="step-s" value="Site, date, auditor"/></div></div><span class="arr">→</span><div class="sw"><div class="step blue"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Auditor notified"/><input class="step-s" value="Assignment alert sent"/></div></div><button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L2',this,-1)">↑</button><button class="ec" onclick="mvLane('L2',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Audit conducted</textarea></div><div class="lane-body"><div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Mobile / desktop"/><input class="step-s" value="In-field or office"/></div></div><span class="arr">→</span><div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Questions answered"/><input class="step-s" value="Pass / fail / N/A + notes"/></div></div><span class="arr">→</span><div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Photos attached"/><input class="step-s" value="Evidence per item"/></div></div><span class="arr">→</span><div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Audit submitted"/><input class="step-s" value="Score calculated"/></div></div><button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L2',this,-1)">↑</button><button class="ec" onclick="mvLane('L2',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Notifications</textarea></div><div class="lane-body"><div class="sw"><div class="step amber"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Completion confirmation"/><input class="step-s" value="Auditor receipt"/></div></div><span class="arr">→</span><div class="sw"><div class="step amber"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Manager summary"/><input class="step-s" value="Score + failed items"/></div></div><span class="arr">→</span><div class="sw"><div class="step amber"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Threshold alert"/><input class="step-s" value="If score below target"/></div></div><button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L2',this,-1)">↑</button><button class="ec" onclick="mvLane('L2',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Failed items / actions</textarea></div><div class="lane-body"><div class="sw"><div class="step coral"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Failed items reviewed"/><input class="step-s" value="Priority assigned"/></div></div><span class="arr">→</span><div class="sw"><div class="step coral"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="CAPA created"/><input class="step-s" value="Linked to audit item"/></div></div><span class="arr">→</span><div class="sw"><div class="step coral"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Owner notified"/><input class="step-s" value="Due date enforced"/></div></div><span class="arr">→</span><div class="sw"><div class="step coral"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Action closed out"/><input class="step-s" value="Re-audit if required"/></div></div><button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L2',this,-1)">↑</button><button class="ec" onclick="mvLane('L2',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Reporting</textarea></div><div class="lane-body"><div class="sw"><div class="step gray"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Audit score trends"/><input class="step-s" value="By site / template"/></div></div><span class="arr">→</span><div class="sw"><div class="step gray"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Overdue CAPA report"/><input class="step-s" value="Escalation flagged"/></div></div><span class="arr">→</span><div class="sw"><div class="step gray"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Compliance dashboard"/><input class="step-s" value="Scheduled audits vs done"/></div></div><button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>
+</div>
+<button class="add-l" onclick="addLane('L2')">+ Add lane</button>
+<div class="legend"><div class="leg"><div class="ldot blue"></div>Setup</div><div class="leg"><div class="ldot teal"></div>Capture</div><div class="leg"><div class="ldot amber"></div>Notifications</div><div class="leg"><div class="ldot coral"></div>Actions</div><div class="leg"><div class="ldot gray"></div>Reporting</div></div>
+</div>
+
+<!-- ═══════ PANEL 3: EQUIPMENT ═══════ -->
+<div class="panel" id="p3">
+<div class="mod-header"><input class="mod-title" value="Equipment inspections"/></div>
+<div id="L3">
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L3',this,-1)">↑</button><button class="ec" onclick="mvLane('L3',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Asset register</textarea></div><div class="lane-body"><div class="sw"><div class="step blue"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Equipment added"/><input class="step-s" value="Name, type, location"/></div></div><span class="arr">→</span><div class="sw"><div class="step blue"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Inspection frequency set"/><input class="step-s" value="Daily / weekly / monthly"/></div></div><span class="arr">→</span><div class="sw"><div class="step blue"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Checklist assigned"/><input class="step-s" value="Template linked to asset"/></div></div><button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L3',this,-1)">↑</button><button class="ec" onclick="mvLane('L3',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Inspection triggered</textarea></div><div class="lane-body"><div class="sw"><div class="step amber"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Scheduled reminder"/><input class="step-s" value="Inspector notified"/></div></div><span class="or">or</span><div class="sw"><div class="step amber"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Ad hoc inspection"/><input class="step-s" value="Initiated by worker"/></div></div><button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L3',this,-1)">↑</button><button class="ec" onclick="mvLane('L3',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Inspection conducted</textarea></div><div class="lane-body"><div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Asset scanned / selected"/><input class="step-s" value="QR code or asset list"/></div></div><span class="arr">→</span><div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Checklist completed"/><input class="step-s" value="Pass / fail per item"/></div></div><span class="arr">→</span><div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Photos &amp; notes"/><input class="step-s" value="Evidence attached"/></div></div><span class="arr">→</span><div class="sw"><div class="step teal"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Inspection submitted"/><input class="step-s" value="Record timestamped"/></div></div><button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L3',this,-1)">↑</button><button class="ec" onclick="mvLane('L3',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Defect / failure found</textarea></div><div class="lane-body"><div class="sw"><div class="step coral"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Defect flagged"/><input class="step-s" value="Failed item recorded"/></div></div><span class="arr">→</span><div class="sw"><div class="step coral"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Supervisor alerted"/><input class="step-s" value="Immediate notification"/></div></div><span class="arr">→</span><div class="sw"><div class="step coral"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Asset status updated"/><input class="step-s" value="Out of service if needed"/></div></div><button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L3',this,-1)">↑</button><button class="ec" onclick="mvLane('L3',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Corrective actions</textarea></div><div class="lane-body"><div class="sw"><div class="step purple"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Work order / CAPA raised"/><input class="step-s" value="Linked to asset record"/></div></div><span class="arr">→</span><div class="sw"><div class="step purple"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Repair assigned"/><input class="step-s" value="Owner + due date"/></div></div><span class="arr">→</span><div class="sw"><div class="step purple"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Repair verified"/><input class="step-s" value="Re-inspection required"/></div></div><span class="arr">→</span><div class="sw"><div class="step purple"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Asset returned to service"/><input class="step-s" value="Status updated"/></div></div><button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>
+<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('L3',this,-1)">↑</button><button class="ec" onclick="mvLane('L3',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">Reporting</textarea></div><div class="lane-body"><div class="sw"><div class="step gray"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Inspection compliance"/><input class="step-s" value="Completed vs scheduled"/></div></div><span class="arr">→</span><div class="sw"><div class="step gray"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Defect frequency"/><input class="step-s" value="By asset / location"/></div></div><span class="arr">→</span><div class="sw"><div class="step gray"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="Out-of-service log"/><input class="step-s" value="Duration, cost impact"/></div></div><button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>
+</div>
+<button class="add-l" onclick="addLane('L3')">+ Add lane</button>
+<div class="legend"><div class="leg"><div class="ldot blue"></div>Setup / register</div><div class="leg"><div class="ldot amber"></div>Trigger</div><div class="leg"><div class="ldot teal"></div>Capture</div><div class="leg"><div class="ldot coral"></div>Defect / alert</div><div class="leg"><div class="ldot purple"></div>Action</div><div class="leg"><div class="ldot gray"></div>Reporting</div></div>
+</div>
+
+</div><!-- /app -->
+
+<script>
+const COLORS=['blue','teal','amber','coral','purple','gray'];
+const CHex={blue:'#E6F1FB',teal:'#E1F5EE',amber:'#FAEEDA',coral:'#FAECE7',purple:'#EEEDFE',gray:'#F1EFE8'};
+let em=false;
+
+function toggleEdit(){
+  em=!em;
+  document.body.classList.toggle('em',em);
+  const b=document.getElementById('etog');
+  b.textContent=em?'✓ Done editing':'✎ Edit mode';
+  b.style.cssText=em?'background:#1a1a18;color:#fff;border-color:#1a1a18':'';
+}
+
+function swTab(i,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach((p,j)=>p.classList.toggle('active',j===i));
+  el.classList.add('active');
+}
+
+function mkStep(color){
+  color=color||'teal';
+  return `<div class="sw"><div class="step ${color}"><div class="step-acts"><button class="sa" onclick="openCP(this)">&#9679;</button><button class="sa" onclick="addAfter(this)">+</button><button class="sa" onclick="mvStep(this,-1)">&#8592;</button><button class="sa" onclick="mvStep(this,1)">&#8594;</button><button class="sa del" onclick="this.closest('.sw').remove()">✕</button><div class="cpop"></div></div><input class="step-t" value="New step"/><input class="step-s" value="Description"/></div></div>`;
+}
+
+function addStep(btn){
+  const body=btn.closest('.lane-body');
+  if(body.querySelector('.sw')){
+    const a=document.createElement('span');a.className='arr';a.textContent='→';
+    body.insertBefore(a,btn);
+  }
+  const d=document.createElement('div');d.innerHTML=mkStep('teal');
+  body.insertBefore(d.firstChild,btn);
+}
+
+function addAfter(btn){
+  const sw=btn.closest('.sw');
+  const a=document.createElement('span');a.className='arr';a.textContent='→';
+  const d=document.createElement('div');d.innerHTML=mkStep('teal');
+  sw.after(a);a.after(d.firstChild);
+}
+
+function mvStep(btn,dir){
+  const sw=btn.closest('.sw');
+  const body=sw.closest('.lane-body');
+  const sws=[...body.querySelectorAll('.sw')];
+  const i=sws.indexOf(sw),t=i+dir;
+  if(t<0||t>=sws.length)return;
+  dir===-1?sws[t].before(sw):sws[t].after(sw);
+}
+
+function mvLane(lid,btn,dir){
+  const lane=btn.closest('.lane');
+  const cont=document.getElementById(lid);
+  const lanes=[...cont.querySelectorAll(':scope>.lane')];
+  const i=lanes.indexOf(lane),t=i+dir;
+  if(t<0||t>=lanes.length)return;
+  dir===-1?lanes[t].before(lane):lanes[t].after(lane);
+}
+
+function addLane(lid){
+  const cont=document.getElementById(lid);
+  const d=document.createElement('div');
+  d.innerHTML=`<div class="lane"><div class="lane-lbl"><div class="edit-ctrl"><button class="ec" onclick="mvLane('${lid}',this,-1)">↑</button><button class="ec" onclick="mvLane('${lid}',this,1)">↓</button><button class="ec" style="color:#a32d2d" onclick="this.closest('.lane').remove()">✕</button></div><textarea class="lbl-text" rows="2">New lane</textarea></div><div class="lane-body">${mkStep('teal')}<button class="add-s" onclick="addStep(this)">+ Add step</button></div></div>`;
+  cont.appendChild(d.firstChild);
+}
+
+function openCP(btn){
+  closeCP();
+  const pop=btn.closest('.step').querySelector('.cpop');
+  if(!pop.children.length){
+    COLORS.forEach(c=>{const s=document.createElement('div');s.className='csw';s.style.background=CHex[c];s.title=c;s.onclick=()=>applyC(btn.closest('.step'),c);pop.appendChild(s);});
+  }
+  pop.classList.toggle('open');
+}
+
+function applyC(el,c){
+  COLORS.forEach(x=>el.classList.remove(x));el.classList.add(c);closeCP();
+}
+
+function closeCP(){document.querySelectorAll('.cpop.open').forEach(p=>p.classList.remove('open'));}
+document.addEventListener('click',e=>{if(!e.target.closest('.sa')&&!e.target.closest('.cpop'))closeCP();});
+
+function updateCustomer(){
+  const n=document.getElementById('cname').value.trim();
+  const t=n?`SafetyIQ — ${n} Workflow Roadmap`:'SafetyIQ — Workflow Roadmap';
+  document.getElementById('ph-title').textContent=t;
+  document.getElementById('ph-sub').textContent=n?`${n} — Implementation project plan`:'Implementation project plan';
+  document.title=t;
+}
+
+function exportHTML(){
+  const clone=document.documentElement.cloneNode(true);
+  clone.querySelector('#toolbar')?.remove();
+  clone.querySelectorAll('.step-acts,.add-s,.add-l,.edit-ctrl,.cpop').forEach(e=>e.remove());
+  clone.querySelectorAll('script').forEach(s=>s.remove());
+  clone.querySelectorAll('.panel').forEach(p=>{p.style.display='block';p.classList.add('active');});
+  clone.querySelectorAll('.tabs').forEach(t=>t.style.display='none');
+  const ph=clone.querySelector('#ph');if(ph)ph.style.display='block';
+  const blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  const cust=(document.getElementById('cname').value.trim()||'SafetyIQ').replace(/\s+/g,'_');
+  a.download=`${cust}_Workflow_Roadmap.html`;a.click();
+}
+</script>
+</body>
+</html>
